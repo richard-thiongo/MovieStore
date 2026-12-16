@@ -1,4 +1,4 @@
-<div align="center">
+# MovieStore
 
 ![Windows](https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6?style=for-the-badge&logo=windows&logoColor=white)
 ![Electron](https://img.shields.io/badge/Electron-45.7.0-47848F?style=for-the-badge&logo=electron&logoColor=white)
@@ -9,17 +9,11 @@
 ![VLC](https://img.shields.io/badge/Fallback-VLC%20Player-FF8800?style=for-the-badge&logo=vlcmediaplayer&logoColor=white)
 ![License](https://img.shields.io/badge/License-ISC-96f105?style=for-the-badge)
 
-<br />
-
-<img src="favicon_io/android-chrome-512x512.png" alt="MovieStore Logo" width="120" />
-
-# MovieStore
+![MovieStore Logo](favicon_io/android-chrome-192x192.png)
 
 **A sleek, local-first Windows desktop media library and video player built with Electron.**
 
 MovieStore turns your local `Series and Movies` folder into a clean, frosted-glass desktop storefront—complete with real video frame thumbnails, an in-app theater player with surround-sound audio decoding and subtitles, and seamless VLC Player fallback.
-
-</div>
 
 ---
 
@@ -68,10 +62,10 @@ MovieStore turns your local `Series and Movies` folder into a clean, frosted-gla
 
 ## Configuration (`.env`)
 
-MovieStore reads its library location from the `.env` file in the project root:
+MovieStore reads its library location from your local `.env` file (excluded from Git via `.gitignore`). Use `.env.example` as a starting template:
 
 ```env
-MOVIESTORE_LIBRARY_PATH=C:\Users\thion\Desktop\Series and Movies
+MOVIESTORE_LIBRARY_PATH=C:\Users\YourName\Desktop\Series and Movies
 ```
 
 Optional environment variable if VLC is installed in a custom location:
@@ -94,9 +88,10 @@ If `MOVIESTORE_VLC_PATH` is not set, MovieStore automatically checks standard Wi
 
 ### Option 1: Run from Source (Development Mode)
 
-1. Open **PowerShell** or **Command Prompt** inside the `MovieStore` folder:
+1. Clone the repository and enter the `MovieStore` folder in **PowerShell**:
    ```powershell
-   cd C:\Users\thion\Desktop\MovieStore
+   git clone https://github.com/richard-thiongo/MovieStore.git
+   cd MovieStore
    ```
 
 2. Install dependencies:
@@ -110,9 +105,13 @@ If `MOVIESTORE_VLC_PATH` is not set, MovieStore automatically checks standard Wi
    node .\node_modules\ffmpeg-static\install.js
    ```
 
-4. Copy `.env.example` to `.env` (or create `.env`) and set your local media directory path:
+4. Create your local `.env` from `.env.example` and set your media folder path:
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+   Edit `.env`:
    ```env
-   MOVIESTORE_LIBRARY_PATH=C:\Users\thion\Desktop\Series and Movies
+   MOVIESTORE_LIBRARY_PATH=C:\Users\YourName\Desktop\Series and Movies
    ```
 
 5. Start MovieStore:
@@ -138,7 +137,7 @@ You can package MovieStore into a standalone Windows NSIS installer (`.exe`) wit
    ```
 4. Double-click the generated installer (e.g. `MovieStore Setup 1.0.0.exe`) and follow the Windows setup wizard to install MovieStore onto your PC.
 
-> **Updating `.env` after packaging:** Before running `npm run build:win`, make sure `.env` points to the library path you want bundled, or set `MOVIESTORE_LIBRARY_PATH` as a Windows System/User Environment Variable so any installed build picks it up dynamically.
+> **Tip for packaged builds:** Set `MOVIESTORE_LIBRARY_PATH` in your local `.env` before building, or configure `MOVIESTORE_LIBRARY_PATH` as a Windows User/System Environment Variable so the installed app reads your path dynamically.
 
 ---
 
@@ -146,7 +145,7 @@ You can package MovieStore into a standalone Windows NSIS installer (`.exe`) wit
 
 ```text
 MovieStore/
-├── favicon_io/                 # App icons (.ico for Windows exe/window, 512x512 logo)
+├── favicon_io/                 # App icons (.ico for Windows exe/window, 192x192 & 512x512 logos)
 ├── scripts/
 │   └── start.js                # Clean Electron launcher (unsets ELECTRON_RUN_AS_NODE)
 ├── src/
@@ -155,7 +154,8 @@ MovieStore/
 │   ├── index.html              # App layout, modals, context menus, and player overlay
 │   ├── styles.css              # Dark glassmorphism UI (#96f105 primary accent) & cue styling
 │   └── renderer.js             # Folder navigation, thumbnail loader, player & subtitle logic
-├── .env                        # Library root path configuration
+├── .env.example                # Sample environment template (copy to .env locally)
+├── .gitignore                  # Excludes node_modules, dist, and local .env files
 ├── main bg.jpg                 # Main background & fallback snapshot image
 └── package.json                # Dependencies, scripts, and electron-builder NSIS config
 ```
@@ -167,6 +167,3 @@ MovieStore/
 - `contextIsolation: true`, `nodeIntegration: false`, and `sandbox: true` are enabled on the Electron `BrowserWindow`.
 - All filesystem operations (`library:scan`, `library:get-thumbnail`, `library:create-folder`, `library:delete-item`, `library:open-in-vlc`, and `/audio` streaming) validate that target paths reside inside `MOVIESTORE_LIBRARY_PATH`.
 - Deletions use `shell.trashItem()` so removed videos and folders go to the Windows Recycle Bin instead of being wiped irreversibly.
-#   M o v i e S t o r e 
- 
- 
