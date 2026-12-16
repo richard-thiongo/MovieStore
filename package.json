@@ -1,0 +1,46 @@
+{
+  "name": "moviestore",
+  "productName": "MovieStore",
+  "version": "1.0.0",
+  "description": "MovieStore Windows Desktop Application",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node scripts/start.js",
+    "build:win": "electron-builder --win"
+  },
+  "keywords": [
+    "moviestore",
+    "desktop",
+    "windows",
+    "movies"
+  ],
+  "author": "",
+  "license": "ISC",
+  "build": {
+    "appId": "com.moviestore.desktop",
+    "productName": "MovieStore",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "favicon_io/**/*",
+      "main bg.jpg",
+      ".env"
+    ],
+    "asarUnpack": [
+      "node_modules/ffmpeg-static/**"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "favicon_io/favicon.ico"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.3.0"
+  }
+}
