@@ -110,7 +110,7 @@ If `MOVIESTORE_VLC_PATH` is not set, MovieStore automatically checks standard Wi
    node .\node_modules\ffmpeg-static\install.js
    ```
 
-4. Verify or edit your media directory path in `.env`:
+4. Copy `.env.example` to `.env` (or create `.env`) and set your local media directory path:
    ```env
    MOVIESTORE_LIBRARY_PATH=C:\Users\thion\Desktop\Series and Movies
    ```
@@ -167,5 +167,6 @@ MovieStore/
 - `contextIsolation: true`, `nodeIntegration: false`, and `sandbox: true` are enabled on the Electron `BrowserWindow`.
 - All filesystem operations (`library:scan`, `library:get-thumbnail`, `library:create-folder`, `library:delete-item`, `library:open-in-vlc`, and `/audio` streaming) validate that target paths reside inside `MOVIESTORE_LIBRARY_PATH`.
 - Deletions use `shell.trashItem()` so removed videos and folders go to the Windows Recycle Bin instead of being wiped irreversibly.
-#   M o v i e S t o r e  
+#   M o v i e S t o r e 
+ 
  
